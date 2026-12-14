@@ -1,0 +1,23 @@
+<!-- meta {"title": "Verification desk — VeriGhar staff", "description": "Staff-only desk for verifying listings and handling fraud reports.", "nav": "", "script": "admin", "noindex": true} -->
+<div class="container page-head">
+  <h1>Verification desk</h1>
+  <p class="lead">Staff only. Every decision is recorded in the audit log.</p>
+</div>
+<div class="container section-tight">
+  <p class="form-alert error" data-preview-note hidden>The desk opens when VeriGhar launches. This preview isn't connected to the server yet.</p>
+  <noscript><p class="form-alert error">Turn on JavaScript to use the desk.</p></noscript>
+  <p class="form-alert error" role="alert" data-admin-error hidden></p>
+
+  <div class="tabs js-only-flex" role="tablist" aria-label="Desk sections" data-staff hidden>
+    <button type="button" role="tab" class="tab" aria-selected="true" aria-controls="queue-panel" id="queue-tab" data-tab="queue">Listings to verify <span data-queue-count></span></button>
+    <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="reports-panel" id="reports-tab" data-tab="reports">Fraud reports <span data-report-count></span></button>
+  </div>
+
+  <section id="queue-panel" role="tabpanel" aria-labelledby="queue-tab" data-panel="queue" data-staff hidden>
+    <div data-queue><p class="muted">Loading…</p></div>
+  </section>
+
+  <section id="reports-panel" role="tabpanel" aria-labelledby="reports-tab" data-panel="reports" hidden>
+    <div data-reports><p class="muted">Loading…</p></div>
+  </section>
+</div>

@@ -31,7 +31,7 @@ Hindi / English switch on every page, remembered on the device.
 
 ## Run it locally
 
-Needs Node 22 or newer.
+Needs Node 22 or newer. Database tests need PostgreSQL (`scripts/test-db.sh`).
 
 ```bash
 npm start          # build into dist/ and serve at http://localhost:8080
@@ -63,6 +63,10 @@ docs/           features, business model, roadmap
 ## Adding or editing listings
 
 Edit `src/data/listings.json`. The build refuses listings with missing or inconsistent fields (for example a "Site Verified" badge without a visit date), so mistakes can't reach the live site.
+
+## Backend (accounts, real listings, verification desk)
+
+The `supabase/` folder holds the database: accounts, listings, private document storage, visit requests, fraud reports and an audit log, all protected by row-level security and tested on every push. Without backend settings the site runs in preview mode. Setup takes about 30 minutes — see [docs/BACKEND.md](docs/BACKEND.md).
 
 ## Next steps
 

@@ -2,6 +2,7 @@ import { formValues, showErrors, referenceId, toast } from '../app.js';
 import { validatePostStep, checkFile, normalizeMobile } from '../lib/validate.js';
 import { readJSON, writeJSON, remove } from '../lib/storage.js';
 import { TYPE_LABELS, priceText } from '../lib/format.js';
+import { configured, getSession, insert, update, uploadDocument } from '../lib/api.js';
 
 const STEPS = ['you', 'property', 'papers', 'consent'];
 const DRAFT_KEY = 'vg.postDraft.v1';
@@ -126,17 +127,109 @@ form.addEventListener('change', syncConditional);
 
 backBtn.addEventListener('click', () => show(current - 1));
 
-form.addEventListener('submit', (e) => {
+function newId() {
+  if (globalThis.crypto && crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  const h = [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+const EXT = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png' };
+const DOC_KIND = { deed: 'deed', tax: 'tax', bill: 'bill', ownerConsent: 'owner_consent' };
+
+// Kept between retries so a second click doesn't create a duplicate listing.
+const submission = { id: null, uploaded: new Set(), listingSaved: false, docsSaved: false };
+
+async function submitLive() {
+  const session = getSession();
+  if (!session) {
+    saveDraft();
+    location.href = 'login.html?next=post.html';
+    return null;
+  }
+  const uid = session.user.id;
+  const v = formValues(form);
+  submission.id = submission.id || newId();
+  const id = submission.id;
+  const docs = Object.entries(DOC_KIND).filter(([field]) => v[field]).map(([field, kind]) => ({
+    kind, file: v[field], path: `${uid}/${id}/${kind}.${EXT[v[field].type]}`
+  }));
+
+  for (const [i, d] of docs.entries()) {
+    if (submission.uploaded.has(d.path)) continue;
+    nextBtn.textContent = `Uploading documents (${i + 1} of ${docs.length})…`;
+    await uploadDocument(d.path, d.file);
+    submission.uploaded.add(d.path);
+  }
+
+  nextBtn.textContent = 'Saving your listing…';
+  await update('profiles', `id=eq.${uid}`, { full_name: v.name.trim() }).catch(() => null);
+  const noBhk = v.type === 'plot' || v.type === 'shop';
+  if (!submission.listingSaved) {
+    await insert('listings', {
+      id, mode: v.mode, type: v.type, bhk: noBhk ? null : Number(v.bhk),
+      locality: v.locality.trim(), address: v.address.trim(), pincode: v.pincode.trim(),
+      size_sqft: Number(String(v.size).replace(/[,\s]/g, '')), price: Number(String(v.price).replace(/[,\s]/g, '')),
+      description: String(v.description || '').trim() || null,
+      lister: v.role === 'agent' ? 'agent' : 'owner',
+      rera_number: v.role === 'agent' ? String(v.rera).trim().toUpperCase() : null
+    }, { returning: false });
+    submission.listingSaved = true;
+  }
+  if (!submission.docsSaved && docs.length) {
+    await insert('listing_documents', docs.map((d) => ({ listing_id: id, kind: d.kind, storage_path: d.path })), { returning: false });
+    submission.docsSaved = true;
+  }
+  return id.slice(0, 8).toUpperCase();
+}
+
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!validateCurrent()) return;
   if (current < STEPS.length - 1) { show(current + 1); return; }
+
+  let ref = referenceId('VG');
+  if (configured()) {
+    nextBtn.disabled = true;
+    backBtn.disabled = true;
+    try {
+      const liveRef = await submitLive();
+      if (!liveRef) return;
+      ref = 'VG-' + liveRef;
+    } catch (err) {
+      alertEl.textContent = `${err.message} Your answers are kept — press Submit again to retry.`;
+      alertEl.hidden = false;
+      nextBtn.disabled = false;
+      backBtn.disabled = false;
+      nextBtn.textContent = 'Submit for verification';
+      return;
+    }
+  }
   remove(DRAFT_KEY);
   form.hidden = true;
   document.querySelector('[data-stepper]').hidden = true;
-  done.querySelector('[data-ref]').textContent = referenceId('VG');
+  done.querySelector('[data-ref]').textContent = ref;
+  if (configured()) {
+    done.querySelector('[data-done-note]').textContent = 'You can follow its progress in My account.';
+  }
   done.hidden = false;
   done.focus();
 });
+
+// When the backend is live, posting needs a login (so every listing is tied to a verified phone).
+if (configured()) {
+  document.querySelector('[data-preview-only]').hidden = true;
+  const session = getSession();
+  if (!session) {
+    document.querySelector('[data-login-first]').hidden = false;
+    form.hidden = true;
+    document.querySelector('[data-stepper]').hidden = true;
+  } else {
+    const phone = String(session.user.phone || '').replace(/\D/g, '').slice(-10);
+    if (phone) { el('mobile').value = phone; el('mobile').readOnly = true; }
+  }
+}
 
 restoreDraft();
 syncConditional();

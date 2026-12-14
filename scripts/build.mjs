@@ -17,6 +17,9 @@ const DIST = path.join(ROOT, 'dist');
 const withSlash = (s) => (s.endsWith('/') ? s : s + '/');
 const SITE_URL = withSlash(process.env.SITE_URL || 'https://verighar.in/');
 const BASE_PATH = withSlash(process.env.BASE_PATH || '/');
+// Backend (optional). Without these the site runs in preview mode: everything works, nothing is sent.
+const API_URL = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+const API_KEY = (process.env.SUPABASE_ANON_KEY || '').trim();
 
 function fail(msg) {
   console.error(`\n✗ Build failed: ${msg}\n`);
@@ -87,12 +90,26 @@ function fillAll(text, values) {
   return text.replace(/\{\{([A-Z_]+)\}\}/g, (whole, key) => (key in values ? values[key] : whole));
 }
 
+function backendSettings() {
+  if (!API_URL && !API_KEY) return { CONNECT: '', API_META: '' };
+  if (!/^(https:\/\/[a-z0-9.-]+|http:\/\/(localhost|127\.0\.0\.1)(:\d{2,5})?)$/i.test(API_URL)) fail('SUPABASE_URL must look like https://xxxx.supabase.co');
+  if (!/^[A-Za-z0-9._-]{20,}$/.test(API_KEY)) fail('SUPABASE_ANON_KEY is missing or malformed (use the public anon/publishable key, never the service key).');
+  if (/service_role|sb_secret_/.test(API_KEY) || (API_KEY.split('.').length === 3 && /service_role/.test(Buffer.from(API_KEY.split('.')[1], 'base64').toString()))) {
+    fail('That is the SECRET service key. Use the public anon/publishable key instead.');
+  }
+  return {
+    CONNECT: ' ' + API_URL,
+    API_META: `\n  <meta name="vg-api" content="${esc(API_URL)}">\n  <meta name="vg-anon" content="${esc(API_KEY)}">`
+  };
+}
+
 async function main() {
   const listings = JSON.parse(await readFile(path.join(SRC, 'data/listings.json'), 'utf8'));
   validateListings(listings);
 
   const partial = async (n) => readFile(path.join(SRC, 'partials', n), 'utf8');
-  const [head, header, footer, bottomnav] = await Promise.all(['head.html', 'header.html', 'footer.html', 'bottomnav.html'].map(partial));
+  const [head, header, footer, bottomnav, dialogs] = await Promise.all(['head.html', 'header.html', 'footer.html', 'bottomnav.html', 'listing-dialogs.html'].map(partial));
+  const backend = backendSettings();
 
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
@@ -106,6 +123,7 @@ async function main() {
     FEATURED: featured.map((l) => listingCardHTML(l)).join('\n'),
     ALL_LISTINGS: listings.map((l) => listingCardHTML(l)).join('\n'),
     COUNT: String(listings.length),
+    DIALOGS: dialogs,
     HERO_CARD: `${listingCardHTML(heroListing)}
       <div class="card card-pad hero-checks"><h2>What we checked for this home</h2>${checklistHTML(heroListing)}</div>`
   };
@@ -117,7 +135,7 @@ async function main() {
     const title = fillAll(meta.title || 'VeriGhar', extra);
     const description = fillAll(meta.description || '', extra);
     const canonical = outName === 'index.html' ? SITE_URL : SITE_URL + outName;
-    let headHtml = fillAll(head, { TITLE: esc(title), DESCRIPTION: esc(description) });
+    let headHtml = fillAll(head, { TITLE: esc(title), DESCRIPTION: esc(description), ...backend });
     headHtml += `\n  <link rel="canonical" href="${esc(canonical)}">`;
     if (meta.noindex) headHtml += '\n  <meta name="robots" content="noindex">';
     if (outName === '404.html') headHtml = `<base href="${esc(BASE_PATH)}">\n  ` + headHtml;
@@ -190,6 +208,7 @@ ${scripts.join('\n')}
 
   let bytes = 0;
   for (const f of await listFiles(DIST)) bytes += (await stat(path.join(DIST, f))).size;
+  console.log(backend.CONNECT ? `✓ Backend connected: ${API_URL}` : '• No backend settings: building in preview mode');
   console.log(`✓ Built ${pages.length} pages (${listings.length} listings) into dist/ — ${(bytes / 1024).toFixed(0)} KB, cache ${version}`);
 }
 

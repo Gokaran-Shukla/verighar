@@ -2,8 +2,9 @@ import { pageData, syncSaveButtons } from '../app.js';
 import { parseFilters, filtersToParams, applyFilters, DEFAULT_FILTERS } from '../lib/filters.js';
 import { listingCardHTML } from '../lib/render.js';
 import { isSaved } from '../lib/storage.js';
+import { configured, select, toCardModel } from '../lib/api.js';
 
-const all = pageData();
+let all = pageData();
 const form = document.querySelector('[data-filter-form]');
 const results = document.querySelector('[data-results]');
 const countEl = document.querySelector('[data-count]');
@@ -86,9 +87,18 @@ toggle.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
 
-if (all.length === 0) {
-  countEl.textContent = 'Listings could not be loaded. Please refresh the page.';
-} else {
-  writeForm(filters);
-  render();
+writeForm(filters);
+if (all.length === 0) countEl.textContent = 'Listings could not be loaded. Please refresh the page.';
+else render();
+
+// With the backend on, real verified listings replace the samples as soon as there are any.
+if (configured()) {
+  select('listings_public', 'select=*&order=created_at.desc&limit=500')
+    .then((rows) => {
+      if (!Array.isArray(rows) || rows.length === 0) return;
+      all = rows.map(toCardModel);
+      document.querySelectorAll('.sample-note').forEach((n) => { n.hidden = true; });
+      render();
+    })
+    .catch(() => { /* keep showing what we have; the page still works */ });
 }
