@@ -1,0 +1,82 @@
+<!-- meta {"title": "Search verified homes in Lucknow — VeriGhar", "description": "Search flats, houses, plots and PGs to rent or buy in Lucknow. Filter by locality, budget and verification level.", "nav": "search", "script": "listings", "data": true} -->
+<div class="container page-head">
+  <h1>Verified homes in Lucknow</h1>
+  <p class="lead">Filter by locality, budget and how thoroughly the listing has been checked.</p>
+</div>
+<div class="container results-layout">
+  <aside class="filters card card-pad" aria-label="Filters" data-filters data-collapsed="true">
+    <form action="listings.html" method="get" data-filter-form>
+      <div class="filters-body">
+        <fieldset class="segmented">
+          <legend>Rent or buy</legend>
+          <label><input type="radio" name="mode" value="rent" checked><span>Rent</span></label>
+          <label><input type="radio" name="mode" value="sale"><span>Buy</span></label>
+        </fieldset>
+        <div class="field">
+          <label for="f-q">Locality or keyword</label>
+          <input class="input" id="f-q" name="q" type="search" placeholder="e.g. Gomti Nagar" maxlength="60" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-type">Property type</label>
+          <select class="input" id="f-type" name="type">
+            <option value="">Any type</option>
+            <option value="flat">Flat / apartment</option>
+            <option value="house">Independent house</option>
+            <option value="plot">Plot</option>
+            <option value="pg">PG / hostel</option>
+            <option value="shop">Shop / office</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-bhk">Bedrooms</label>
+          <select class="input" id="f-bhk" name="bhk">
+            <option value="">Any</option>
+            <option value="1">1 BHK</option>
+            <option value="2">2 BHK</option>
+            <option value="3">3 BHK</option>
+            <option value="4">4+ BHK</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-min">Min price (₹)</label>
+            <input class="input" id="f-min" name="min" type="number" inputmode="numeric" min="0" step="500" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="f-max">Max price (₹)</label>
+            <input class="input" id="f-max" name="max" type="number" inputmode="numeric" min="0" step="500" placeholder="Any">
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" name="verified" value="1" checked data-verified> <span>Verified listings only<br><span class="small muted">Hide listings with only the Basic badge</span></span></label>
+        <noscript><button class="btn btn-primary" type="submit">Apply filters</button></noscript>
+        <button class="btn btn-secondary js-only" type="button" data-reset>Clear filters</button>
+      </div>
+    </form>
+  </aside>
+
+  <section class="results" aria-labelledby="results-count">
+    <div class="results-bar">
+      <p class="results-count" id="results-count" aria-live="polite" data-count>{{COUNT}} listings</p>
+      <div class="action-row">
+        <button class="btn btn-secondary filters-toggle" type="button" aria-expanded="false" data-filters-toggle>Filters</button>
+        <label class="sr-only" for="f-sort">Sort by</label>
+        <select class="input js-only-block" id="f-sort" data-sort>
+          <option value="trust">Most verified first</option>
+          <option value="newest">Newest first</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-cards" data-results>
+      {{ALL_LISTINGS}}
+    </div>
+    <div class="card empty-state" data-empty hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <h2>No verified homes match yet</h2>
+      <p class="muted">Try a nearby locality, a wider budget, or include Basic listings.</p>
+      <button class="btn btn-primary" type="button" data-reset>Clear filters</button>
+    </div>
+    <p class="sample-note">Sample listings for demonstration.</p>
+  </section>
+</div>

@@ -1,0 +1,138 @@
+<!-- meta {"title": "VeriGhar — Verified homes to rent and buy in Lucknow", "description": "Rent, buy or sell property in Lucknow with verified owners. Every lister's ID and property papers are checked. No fake listings, no fake brokers.", "nav": "home", "script": "home"} -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-main">
+      <p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span data-i18n="hero.eyebrow">Lucknow's verified-only property platform</span></p>
+      <h1><span data-i18n="hero.title1">Har ghar verified.</span> <span class="accent" data-i18n="hero.title2">Har insaan genuine.</span></h1>
+      <p class="lead" data-i18n="hero.sub">Buy, sell or rent in Lucknow with owners whose ID and property papers we have checked. No fake listings, no fake brokers, no advance-money scams.</p>
+
+      <form class="search-card" action="listings.html" method="get" role="search" aria-label="Search verified homes" data-hero-search>
+        <fieldset class="segmented">
+          <legend>Rent or buy</legend>
+          <label><input type="radio" name="mode" value="rent" checked><span data-i18n="search.rent">Rent</span></label>
+          <label><input type="radio" name="mode" value="sale"><span data-i18n="search.buy">Buy</span></label>
+        </fieldset>
+        <div class="search-grid">
+          <div class="field">
+            <label for="hero-q" data-i18n="search.locality">Locality</label>
+            <input class="input" id="hero-q" name="q" type="search" placeholder="Gomti Nagar, Aliganj…" autocomplete="off" maxlength="60" list="localities">
+          </div>
+          <div class="field">
+            <label for="hero-type" data-i18n="search.type">Property type</label>
+            <select class="input" id="hero-type" name="type">
+              <option value="">Any type</option>
+              <option value="flat">Flat / apartment</option>
+              <option value="house">Independent house</option>
+              <option value="plot">Plot</option>
+              <option value="pg">PG / hostel</option>
+              <option value="shop">Shop / office</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hero-max" data-i18n="search.budget">Budget</label>
+            <select class="input" id="hero-max" name="max" data-budget>
+              <option value="">Any budget</option>
+              <option value="10000">Up to ₹10,000 / month</option>
+              <option value="20000">Up to ₹20,000 / month</option>
+              <option value="35000">Up to ₹35,000 / month</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-i18n="search.button">Search verified homes</span></button>
+        </div>
+        <datalist id="localities">
+          <option value="Gomti Nagar"><option value="Gomti Nagar Extension"><option value="Indira Nagar"><option value="Aliganj"><option value="Hazratganj"><option value="Jankipuram"><option value="Mahanagar"><option value="Sushant Golf City"><option value="Kapoorthala"><option value="Sultanpur Road">
+        </datalist>
+        <div class="chips">
+          <span data-i18n="search.popular">Popular:</span>
+          <a class="chip" href="listings.html?mode=rent&amp;q=Gomti+Nagar">Gomti Nagar</a>
+          <a class="chip" href="listings.html?mode=rent&amp;q=Aliganj">Aliganj</a>
+          <a class="chip" href="listings.html?mode=sale&amp;q=Indira+Nagar">Indira Nagar</a>
+          <a class="chip" href="listings.html?mode=rent&amp;q=Mahanagar">Mahanagar</a>
+          <a class="chip" href="listings.html?mode=sale&amp;q=Hazratganj">Hazratganj</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="hero-side">
+      {{HERO_CARD}}
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" aria-labelledby="verify-title">
+  <div class="container">
+    <h2 class="section-title" id="verify-title" data-i18n="home.verifyTitle">How VeriGhar checks every listing</h2>
+    <p class="lead" data-i18n="home.verifyLead">Four checks stand between a fraudster and you. A listing goes live only after the first three pass.</p>
+    <div class="grid-4">
+      <div class="card card-pad step-card">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <p class="kicker">STEP 1</p>
+        <h3>The person is real</h3>
+        <p>Mobile OTP, Aadhaar or PAN through DigiLocker, and a live selfie matched to the ID. One account per person.</p>
+      </div>
+      <div class="card card-pad step-card">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 14h8M9 18h6"/></svg></div>
+        <p class="kicker">STEP 2</p>
+        <h3>They own the property</h3>
+        <p>Sale deed checked on IGRS UP, khatauni on UP Bhulekh, plus house tax and electricity bill in the same name.</p>
+      </div>
+      <div class="card card-pad step-card">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></div>
+        <p class="kicker">STEP 3</p>
+        <h3>The listing is real</h3>
+        <p>Photos are taken inside the app at the property. Copied photos and too-good-to-be-true prices are flagged.</p>
+      </div>
+      <div class="card card-pad step-card">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+        <p class="kicker">STEP 4</p>
+        <h3>Your money is safe</h3>
+        <p>Numbers stay hidden until you're ready. Token money sits in escrow and is released only when both sides confirm.</p>
+      </div>
+    </div>
+    <div class="tiers">
+      <div class="tier"><strong>Basic</strong><span>Phone and ID verified</span></div>
+      <div class="tier tier-owner"><strong>Verified Owner</strong><span>ID + property papers checked against UP records</span></div>
+      <div class="tier tier-site"><strong>✓ Site Verified</strong><span>All of the above + our team visited in person</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="listings-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="listings-title" data-i18n="home.listingsTitle">Verified homes in Lucknow</h2>
+        <p class="lead" data-i18n="home.listingsLead">Every listing below has passed at least the Verified Owner checks.</p>
+      </div>
+      <a class="btn btn-secondary" href="listings.html" data-i18n="home.seeAll">See all listings →</a>
+    </div>
+    <div class="grid-cards">
+      {{FEATURED}}
+    </div>
+    <p class="sample-note">Sample listings for demonstration.</p>
+  </div>
+</section>
+
+<section class="section section-dark" aria-labelledby="owners-title">
+  <div class="container owners-grid">
+    <div>
+      <h2 class="section-title" id="owners-title" data-i18n="home.ownersTitle">Own property in Lucknow?</h2>
+      <p class="lead" data-i18n="home.ownersLead">List it free in about 10 minutes. Verified listings get serious enquiries only — no time-wasters, no broker spam.</p>
+      <a class="btn btn-light" href="post.html" data-i18n="cta.postShort">Post property</a>
+    </div>
+    <ol class="steps-list">
+      <li><span class="num">1</span><div><strong>Verify yourself</strong><div class="sub">DigiLocker ID and a quick selfie — about 2 minutes</div></div></li>
+      <li><span class="num">2</span><div><strong>Upload property papers</strong><div class="sub">Sale deed, house tax receipt, electricity bill</div></div></li>
+      <li><span class="num">3</span><div><strong>Take photos in the app</strong><div class="sub">At the property, so buyers know it's real</div></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="notice notice-warn" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
+      <div><strong data-i18n="safety.title">Never pay token money outside VeriGhar.</strong><span data-i18n="safety.text">If anyone asks for UPI or cash before a visit, report them in one tap. Escrow keeps your advance safe.</span> <a href="safety.html">How escrow works →</a></div>
+    </div>
+  </div>
+</section>
