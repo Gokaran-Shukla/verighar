@@ -1,0 +1,98 @@
+[
+  {
+    "id": "vg-101", "mode": "rent", "type": "flat", "bhk": 2, "locality": "Gomti Nagar", "area": "Vibhuti Khand",
+    "price": 18000, "deposit": 36000, "sizeSqft": 1050, "furnishing": "Semi-furnished", "floor": "3rd of 5", "tenants": "Family",
+    "available": "Immediately", "postedOn": "2026-12-02", "lister": "owner", "badge": "site", "tint": 1,
+    "checks": { "kyc": true, "deed": true, "tax": true, "photos": true, "visit": "2026-12-04" },
+    "amenities": ["Lift", "Covered parking", "Power backup", "24-hour water", "Gated society"],
+    "description": "Bright 2 BHK in a gated society, 5 minutes from Summit Building. Two balconies, modular kitchen and wardrobes in both bedrooms."
+  },
+  {
+    "id": "vg-102", "mode": "rent", "type": "flat", "bhk": 1, "locality": "Aliganj", "area": "Sector H",
+    "price": 9500, "deposit": 19000, "sizeSqft": 550, "furnishing": "Furnished", "floor": "1st of 3", "tenants": "Bachelors OK",
+    "available": "From 1 Jan 2027", "postedOn": "2026-12-08", "lister": "owner", "badge": "owner", "tint": 3,
+    "checks": { "kyc": true, "deed": true, "tax": true, "photos": true, "visit": null },
+    "amenities": ["Wi-Fi ready", "Bed and wardrobe", "Washing machine", "Two-wheeler parking"],
+    "description": "Fully furnished 1 BHK close to Kapoorthala market and coaching centres. Suits working professionals and students."
+  },
+  {
+    "id": "vg-103", "mode": "rent", "type": "flat", "bhk": 2, "locality": "Jankipuram", "area": "Sector 4",
+    "price": 14000, "deposit": 28000, "sizeSqft": 900, "furnishing": "Unfurnished", "floor": "Ground of 2", "tenants": "Family",
+    "available": "Immediately", "postedOn": "2026-11-29", "lister": "owner", "badge": "owner", "tint": 2,
+    "checks": { "kyc": true, "deed": true, "tax": true, "photos": true, "visit": null },
+    "amenities": ["Car parking", "Separate entry", "Park facing"],
+    "description": "Ground-floor 2 BHK with separate entry and a small front lawn. Quiet lane near Engineering College crossing."
+  },
+  {
+    "id": "vg-104", "mode": "rent", "type": "pg", "bhk": 0, "locality": "Kapoorthala", "area": "Near Aliganj",
+    "price": 7000, "deposit": 7000, "sizeSqft": 160, "furnishing": "Furnished", "floor": "2nd of 4", "tenants": "Girls only",
+    "available": "Immediately", "postedOn": "2026-12-10", "lister": "owner", "badge": "basic", "tint": 4,
+    "checks": { "kyc": true, "deed": false, "tax": false, "photos": true, "visit": null },
+    "amenities": ["Meals included", "CCTV", "Wi-Fi", "Warden on site"],
+    "description": "Single-occupancy PG room with two meals a day. Walking distance to coaching institutes. Owner papers under review."
+  },
+  {
+    "id": "vg-105", "mode": "rent", "type": "house", "bhk": 3, "locality": "Mahanagar", "area": "Sector C",
+    "price": 32000, "deposit": 64000, "sizeSqft": 1800, "furnishing": "Semi-furnished", "floor": "Full house", "tenants": "Family",
+    "available": "From 15 Jan 2027", "postedOn": "2026-12-05", "lister": "agent", "badge": "site", "tint": 2,
+    "checks": { "kyc": true, "deed": true, "tax": true, "photos": true, "visit": "2026-12-07" },
+    "amenities": ["Car parking for 2", "Terrace", "Servant room", "Inverter"],
+    "description": "Independent 3 BHK house with terrace in a leafy Mahanagar lane. Listed by a UP RERA-registered agent with the owner's consent."
+  },
+  {
+    "id": "vg-106", "mode": "rent", "type": "flat", "bhk": 3, "locality": "Sushant Golf City", "area": "Ansal API",
+    "price": 26000, "deposit": 52000, "sizeSqft": 1450, "furnishing": "Semi-furnished", "floor": "7th of 12", "tenants": "Family",
+    "available": "Immediately", "postedOn": "2026-11-26", "lister": "owner", "badge": "owner", "tint": 1,
+    "checks": { "kyc": true, "deed": true, "tax": true, "photos": true, "visit": null },
+    "amenities": ["Lift", "Clubhouse", "Swimming pool", "Power backup", "Covered parking"],
+    "description": "Spacious 3 BHK with golf-course view, close to Shaheed Path. Society with clubhouse and 24-hour security."
+  },
+  {
+    "id": "vg-201", "mode": "sale", "type": "house", "bhk": 3, "locality": "Indira Nagar", "area": "Sector 14",
+    "price": 8500000, "sizeSqft": 1600, "furnishing": "Unfurnished", "floor": "Ground + 1", "available": "Ready to move",
+    "postedOn": "2026-12-01", "lister": "owner", "badge": "owner", "tint": 2,
+    "checks": { "kyc": true, "deed": true, "tax": true, "photos": true, "visit": null },
+    "amenities": ["LDA approved map", "Car parking", "Corner plot", "Borewell"],
+    "description": "Independent 3 BHK house on a corner plot with LDA-approved map. Registry and house tax in the seller's name."
+  },
+  {
+    "id": "vg-202", "mode": "sale", "type": "flat", "bhk": 2, "locality": "Gomti Nagar Extension", "area": "Sector 6",
+    "price": 6200000, "sizeSqft": 1150, "furnishing": "Semi-furnished", "floor": "9th of 14", "available": "Ready to move",
+    "postedOn": "2026-12-09", "lister": "owner", "badge": "site", "tint": 1,
+    "checks": { "kyc": true, "deed": true, "tax": true, "photos": true, "visit": "2026-12-11" },
+    "amenities": ["UP RERA registered project", "Lift", "Gym", "Children's play area", "Covered parking"],
+    "description": "2 BHK in a UP RERA-registered project, near the Ekana stadium. Original sale deed and RERA details verified."
+  },
+  {
+    "id": "vg-203", "mode": "sale", "type": "plot", "bhk": 0, "locality": "Sultanpur Road", "area": "Near Arjunganj",
+    "price": 4800000, "sizeSqft": 1200, "furnishing": "", "floor": "", "available": "Ready for registry",
+    "postedOn": "2026-11-30", "lister": "owner", "badge": "owner", "tint": 3,
+    "checks": { "kyc": true, "deed": true, "tax": false, "photos": true, "visit": null },
+    "amenities": ["East facing", "30 ft road", "Boundary wall"],
+    "description": "1,200 sq ft residential plot on a 30 ft road. Khatauni matched on UP Bhulekh; no dispute recorded."
+  },
+  {
+    "id": "vg-204", "mode": "sale", "type": "flat", "bhk": 1, "locality": "Aliganj", "area": "Sector K",
+    "price": 3500000, "sizeSqft": 600, "furnishing": "Unfurnished", "floor": "2nd of 4", "available": "Ready to move",
+    "postedOn": "2026-12-06", "lister": "owner", "badge": "basic", "tint": 4,
+    "checks": { "kyc": true, "deed": false, "tax": false, "photos": true, "visit": null },
+    "amenities": ["Two-wheeler parking", "Water tank"],
+    "description": "Compact resale 1 BHK. Seller's ID is verified; property papers are still being checked."
+  },
+  {
+    "id": "vg-205", "mode": "sale", "type": "house", "bhk": 4, "locality": "Gomti Nagar", "area": "Vipul Khand",
+    "price": 21000000, "sizeSqft": 2700, "furnishing": "Furnished", "floor": "Ground + 2", "available": "Ready to move",
+    "postedOn": "2026-11-28", "lister": "agent", "badge": "site", "tint": 2,
+    "checks": { "kyc": true, "deed": true, "tax": true, "photos": true, "visit": "2026-12-02" },
+    "amenities": ["LDA approved map", "Car parking for 3", "Lift", "Solar panels", "Modular kitchen"],
+    "description": "Premium 4 BHK independent house with lift and rooftop solar. Listed by a UP RERA-registered agent; owner consent on file."
+  },
+  {
+    "id": "vg-206", "mode": "sale", "type": "shop", "bhk": 0, "locality": "Hazratganj", "area": "Near Halwasiya Market",
+    "price": 9500000, "sizeSqft": 320, "furnishing": "Bare shell", "floor": "Ground", "available": "Ready to move",
+    "postedOn": "2026-12-03", "lister": "owner", "badge": "owner", "tint": 3,
+    "checks": { "kyc": true, "deed": true, "tax": true, "photos": true, "visit": null },
+    "amenities": ["Main road frontage", "Shared washroom"],
+    "description": "Ground-floor commercial shop with main-road frontage in the heart of Hazratganj."
+  }
+]

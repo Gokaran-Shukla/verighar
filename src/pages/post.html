@@ -1,0 +1,165 @@
+<!-- meta {"title": "Post your property free — VeriGhar", "description": "List your Lucknow property for rent or sale in about 10 minutes. Verified listings reach serious buyers and tenants only.", "nav": "post", "script": "post"} -->
+<div class="container narrow page-head">
+  <h1>Post your property — free</h1>
+  <p class="lead">Takes about 10 minutes. Your listing goes live once we've checked your ID and papers, usually within 24 hours.</p>
+</div>
+
+<div class="container narrow">
+  <ol class="stepper js-only-flex" aria-label="Progress" data-stepper>
+    <li data-step-label="you">1. You</li>
+    <li data-step-label="property">2. Property</li>
+    <li data-step-label="papers">3. Papers</li>
+    <li data-step-label="consent">4. Review</li>
+  </ol>
+
+  <form class="card card-pad" novalidate data-post-form>
+    <noscript><p class="form-alert error">Turn on JavaScript to post a property. You can still read every step below.</p></noscript>
+    <p class="form-alert error" role="alert" data-post-alert hidden></p>
+
+    <fieldset class="post-step is-active" data-step="you">
+      <legend>About you</legend>
+      <div class="form-grid">
+        <div class="field">
+          <label for="p-name">Full name (as on your ID)</label>
+          <input class="input" id="p-name" name="name" autocomplete="name" maxlength="60" required>
+          <p class="error-text" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="p-mobile">Mobile number</label>
+          <input class="input" id="p-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="98765 43210" required>
+          <p class="hint">We'll send an OTP to this number.</p>
+          <p class="error-text" id="mobile-error"></p>
+        </div>
+        <fieldset class="radio-row span-all">
+          <legend>You are the</legend>
+          <label class="check"><input type="radio" name="role" value="owner" checked> <span>Owner</span></label>
+          <label class="check"><input type="radio" name="role" value="agent"> <span>Agent (UP RERA registered)</span></label>
+        </fieldset>
+        <p class="error-text span-all" id="role-error"></p>
+        <div class="field span-all" data-rera-field hidden>
+          <label for="p-rera">UP RERA agent registration number</label>
+          <input class="input" id="p-rera" name="rera" maxlength="30" placeholder="UPRERAAGT…" autocapitalize="characters">
+          <p class="hint">Agents also need the owner's written consent; we'll ask for it in step 3.</p>
+          <p class="error-text" id="rera-error"></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="post-step" data-step="property">
+      <legend>About the property</legend>
+      <div class="form-grid">
+        <fieldset class="radio-row span-all">
+          <legend>I want to</legend>
+          <label class="check"><input type="radio" name="mode" value="rent" checked> <span>Rent it out</span></label>
+          <label class="check"><input type="radio" name="mode" value="sale"> <span>Sell it</span></label>
+        </fieldset>
+        <p class="error-text span-all" id="mode-error"></p>
+        <div class="field">
+          <label for="p-type">Property type</label>
+          <select class="input" id="p-type" name="type" required>
+            <option value="">Choose…</option>
+            <option value="flat">Flat / apartment</option>
+            <option value="house">Independent house</option>
+            <option value="plot">Plot</option>
+            <option value="pg">PG / hostel</option>
+            <option value="shop">Shop / office</option>
+          </select>
+          <p class="error-text" id="type-error"></p>
+        </div>
+        <div class="field">
+          <label for="p-locality">Locality</label>
+          <input class="input" id="p-locality" name="locality" list="post-localities" maxlength="60" placeholder="e.g. Gomti Nagar" required>
+          <datalist id="post-localities"><option value="Gomti Nagar"><option value="Gomti Nagar Extension"><option value="Indira Nagar"><option value="Aliganj"><option value="Hazratganj"><option value="Jankipuram"><option value="Mahanagar"><option value="Sushant Golf City"><option value="Ashiyana"><option value="Rajajipuram"><option value="Chinhat"></datalist>
+          <p class="error-text" id="locality-error"></p>
+        </div>
+        <div class="field span-all">
+          <label for="p-address">Full address</label>
+          <input class="input" id="p-address" name="address" maxlength="160" autocomplete="street-address" placeholder="House no., block, sector" required>
+          <p class="hint">Only the locality is shown publicly. The full address is used for verification.</p>
+          <p class="error-text" id="address-error"></p>
+        </div>
+        <div class="field">
+          <label for="p-pincode">PIN code</label>
+          <input class="input" id="p-pincode" name="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="226010" required>
+          <p class="error-text" id="pincode-error"></p>
+        </div>
+        <div class="field" data-bhk-field>
+          <label for="p-bhk">Bedrooms (BHK)</label>
+          <input class="input" id="p-bhk" name="bhk" type="number" inputmode="numeric" min="1" max="10">
+          <p class="error-text" id="bhk-error"></p>
+        </div>
+        <div class="field">
+          <label for="p-size">Size (sq ft)</label>
+          <input class="input" id="p-size" name="size" type="number" inputmode="numeric" min="50" required>
+          <p class="error-text" id="size-error"></p>
+        </div>
+        <div class="field">
+          <label for="p-price" data-price-label>Monthly rent (₹)</label>
+          <input class="input" id="p-price" name="price" inputmode="numeric" maxlength="12" required>
+          <p class="hint" data-price-hint></p>
+          <p class="error-text" id="price-error"></p>
+        </div>
+        <div class="field span-all">
+          <label for="p-desc">Describe the property <span class="muted">(optional)</span></label>
+          <textarea class="input" id="p-desc" name="description" maxlength="800" placeholder="Nearby landmarks, facilities, who it suits"></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="post-step" data-step="papers">
+      <legend>Property papers</legend>
+      <p class="muted">Documents are used only for verification and are deleted after checking. PDF, JPG or PNG, up to 10 MB each.</p>
+      <div class="doc-list">
+        <div class="doc-item field">
+          <label for="p-deed">Sale deed / registry <span class="muted">(or khatauni for land)</span></label>
+          <input id="p-deed" name="deed" type="file" accept="application/pdf,image/jpeg,image/png">
+          <p class="error-text" id="deed-error"></p>
+        </div>
+        <div class="doc-item field">
+          <label for="p-tax">House tax receipt (Lucknow Nagar Nigam)</label>
+          <input id="p-tax" name="tax" type="file" accept="application/pdf,image/jpeg,image/png">
+          <p class="error-text" id="tax-error"></p>
+        </div>
+        <div class="doc-item field">
+          <label for="p-bill">Recent electricity bill</label>
+          <input id="p-bill" name="bill" type="file" accept="application/pdf,image/jpeg,image/png">
+          <p class="error-text" id="bill-error"></p>
+        </div>
+        <div class="doc-item field" data-consent-doc hidden>
+          <label for="p-ownerconsent">Owner's signed consent letter (agents only)</label>
+          <input id="p-ownerconsent" name="ownerConsent" type="file" accept="application/pdf,image/jpeg,image/png">
+          <p class="error-text" id="ownerConsent-error"></p>
+        </div>
+      </div>
+      <div class="notice notice-info">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
+        <div><strong>Photos come next, in the app.</strong><span class="small">After verification, you'll take photos inside the VeriGhar app at the property, so buyers know they're real.</span></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="post-step" data-step="consent">
+      <legend>Review and submit</legend>
+      <dl class="review-list" data-review></dl>
+      <div class="field">
+        <label class="check"><input type="checkbox" name="consentTrue"> <span>The details are true and I have the right to list this property.</span></label>
+        <p class="error-text" id="consentTrue-error"></p>
+        <label class="check"><input type="checkbox" name="consentData"> <span>I agree to VeriGhar checking my ID and papers against government records, as described in the <a href="privacy.html">privacy policy</a>.</span></label>
+        <p class="error-text" id="consentData-error"></p>
+      </div>
+    </fieldset>
+
+    <div class="step-actions">
+      <button type="button" class="btn btn-secondary js-only" data-back hidden>← Back</button>
+      <button type="submit" class="btn btn-primary js-only" data-next>Continue</button>
+    </div>
+    <p class="small muted js-only-block" data-draft-note>Your answers are saved on this device as you type (documents excepted).</p>
+  </form>
+
+  <section class="card card-pad" data-post-done hidden tabindex="-1" aria-labelledby="done-title">
+    <h2 id="done-title">Submitted for verification</h2>
+    <p>Your reference is <strong data-ref></strong>. In the live service we check your ID and papers within 24 hours and message you on your mobile.</p>
+    <p class="small muted">This website is a preview: nothing has been uploaded or sent yet.</p>
+    <a class="btn btn-primary" href="index.html">Back to home</a>
+  </section>
+  <p class="sample-note">Preview build: the form validates everything but does not send data anywhere yet.</p>
+</div>

@@ -1,0 +1,59 @@
+<!-- meta {"title": "{{L_TITLE}} — VeriGhar", "description": "{{L_DESC}}", "nav": "search", "script": "listing"} -->
+{{DETAIL}}
+
+<dialog id="contact-dialog" aria-labelledby="contact-title">
+  <form class="dialog-body" method="dialog" novalidate data-contact-form>
+    <div class="dialog-head">
+      <h2 id="contact-title">Contact securely</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="small muted">Your number is shared only after the lister accepts. Calls go through a masked VeriGhar number.</p>
+    <div class="field">
+      <label for="c-name">Your name</label>
+      <input class="input" id="c-name" name="name" autocomplete="name" maxlength="60" required>
+      <p class="error-text" id="name-error"></p>
+    </div>
+    <div class="field">
+      <label for="c-mobile">Mobile number</label>
+      <input class="input" id="c-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="98765 43210" required>
+      <p class="error-text" id="mobile-error"></p>
+    </div>
+    <div class="field">
+      <label for="c-date">Preferred visit date</label>
+      <input class="input" id="c-date" name="date" type="date" required>
+      <p class="error-text" id="date-error"></p>
+    </div>
+    <div class="field">
+      <label for="c-msg">Message <span class="muted">(optional)</span></label>
+      <textarea class="input" id="c-msg" name="message" maxlength="500" placeholder="e.g. Is the flat available from January?"></textarea>
+    </div>
+    <label class="check"><input type="checkbox" name="consent"> <span>I agree to VeriGhar sharing my verified name with the lister.</span></label>
+    <p class="error-text" id="consent-error"></p>
+    <div class="form-alert ok" data-contact-done hidden></div>
+    <button class="btn btn-primary btn-block" type="submit">Send visit request</button>
+  </form>
+</dialog>
+
+<dialog id="report-dialog" aria-labelledby="report-title">
+  <form class="dialog-body" method="dialog" novalidate data-report-form>
+    <div class="dialog-head">
+      <h2 id="report-title">Report this listing</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <fieldset class="radio-row">
+      <legend>What's wrong?</legend>
+      <label class="check"><input type="radio" name="reason" value="money"> <span>Asked for money before a visit</span></label>
+      <label class="check"><input type="radio" name="reason" value="fake"> <span>Property doesn't exist or photos are fake</span></label>
+      <label class="check"><input type="radio" name="reason" value="owner"> <span>Lister is not the owner</span></label>
+      <label class="check"><input type="radio" name="reason" value="taken"> <span>Already rented or sold</span></label>
+      <label class="check"><input type="radio" name="reason" value="other"> <span>Something else</span></label>
+    </fieldset>
+    <p class="error-text" id="reason-error"></p>
+    <div class="field">
+      <label for="r-details">Details <span class="muted">(optional)</span></label>
+      <textarea class="input" id="r-details" name="details" maxlength="1000"></textarea>
+    </div>
+    <div class="form-alert ok" data-report-done hidden></div>
+    <button class="btn btn-danger btn-block" type="submit">Send report</button>
+  </form>
+</dialog>

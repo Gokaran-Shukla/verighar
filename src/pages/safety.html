@@ -1,0 +1,55 @@
+<!-- meta {"title": "Safety, escrow and reporting fraud — VeriGhar", "description": "How VeriGhar keeps your token money safe with escrow, the warning signs of a property scam in Lucknow, and how to report fraud.", "nav": "verify", "script": "safety"} -->
+<div class="container narrow page-head">
+  <h1>Safety and escrow</h1>
+  <p class="lead">Most property fraud is about money changing hands too early. Here's how VeriGhar stops that.</p>
+</div>
+
+<div class="container narrow">
+  <section class="card card-pad" id="escrow" aria-labelledby="escrow-title">
+    <h2 id="escrow-title">How token escrow works</h2>
+    <ol class="plain-steps">
+      <li><strong>You visit first.</strong> Book a visit through VeriGhar and see the property in person.</li>
+      <li><strong>Pay the token into escrow.</strong> The money goes to a regulated payment partner, not to the owner or agent.</li>
+      <li><strong>Both sides confirm.</strong> When the agreement is signed (or the keys are handed over), you both tap confirm.</li>
+      <li><strong>Money is released.</strong> If the deal falls through for a reason covered by the terms, the token comes back to you.</li>
+    </ol>
+    <p class="small muted">Escrow launches with the VeriGhar app. Fees and refund rules will be shown before you pay.</p>
+  </section>
+
+  <section class="card card-pad section-gap" aria-labelledby="flags-title">
+    <h2 id="flags-title">Warning signs of a scam</h2>
+    <ul class="checklist">
+      <li><span class="no" aria-hidden="true">!</span><span>Asking for "booking money" or a token before you've seen the property.</span></li>
+      <li><span class="no" aria-hidden="true">!</span><span>A price far below other homes in the same locality.</span></li>
+      <li><span class="no" aria-hidden="true">!</span><span>"I'm posted outside Lucknow, I'll courier the keys after payment."</span></li>
+      <li><span class="no" aria-hidden="true">!</span><span>Pressure to decide today because "many people are interested".</span></li>
+      <li><span class="no" aria-hidden="true">!</span><span>Refusing to show original papers, or names that don't match the ID.</span></li>
+    </ul>
+    <p class="small">Lost money already? Call the National Cyber Crime Helpline <strong>1930</strong> immediately, or file a complaint at <a href="https://cybercrime.gov.in" rel="noopener noreferrer">cybercrime.gov.in</a>.</p>
+  </section>
+
+  <section class="card card-pad section-gap" id="report" aria-labelledby="report-title">
+    <h2 id="report-title">Report fraud</h2>
+    <form novalidate data-safety-report>
+      <div class="form-grid">
+        <div class="field span-all">
+          <label for="s-what">Listing link or ID <span class="muted">(if you have it)</span></label>
+          <input class="input" id="s-what" name="listing" maxlength="200" placeholder="e.g. vg-101">
+        </div>
+        <div class="field span-all">
+          <label for="s-details">What happened?</label>
+          <textarea class="input" id="s-details" name="details" maxlength="1500" required></textarea>
+          <p class="error-text" id="details-error"></p>
+        </div>
+        <div class="field">
+          <label for="s-mobile">Your mobile <span class="muted">(so we can follow up)</span></label>
+          <input class="input" id="s-mobile" name="mobile" type="tel" inputmode="tel" maxlength="16" autocomplete="tel">
+          <p class="error-text" id="mobile-error"></p>
+        </div>
+      </div>
+      <noscript><p class="form-alert error">Turn on JavaScript to send a report, or email the grievance officer listed in our terms.</p></noscript>
+      <div class="form-alert ok" data-safety-done hidden></div>
+      <button class="btn btn-danger js-only" type="submit">Send report</button>
+    </form>
+  </section>
+</div>
