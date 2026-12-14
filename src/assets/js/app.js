@@ -2,6 +2,7 @@
 
 import { getLang, applyLang, setLang } from './lib/i18n.js';
 import { toggleSaved, isSaved } from './lib/storage.js';
+import { configured, getSession } from './lib/api.js';
 
 document.documentElement.classList.add('has-js');
 
@@ -121,6 +122,14 @@ safely('language', () => {
 });
 
 safely('saved buttons', () => syncSaveButtons());
+
+safely('account link', () => {
+  const link = document.querySelector('[data-account-link]');
+  if (!link || !configured()) return;
+  if (getSession()) { link.textContent = 'My account'; link.href = 'account.html'; }
+  else { link.textContent = 'Log in'; link.href = `login.html?next=${encodeURIComponent(location.pathname.split('/').pop() || 'index.html')}`; }
+  link.hidden = false;
+});
 
 document.addEventListener('click', (event) => {
   const target = event.target instanceof Element ? event.target : null;

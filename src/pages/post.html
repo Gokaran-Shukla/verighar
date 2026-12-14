@@ -12,6 +12,12 @@
     <li data-step-label="consent">4. Review</li>
   </ol>
 
+  <section class="card card-pad" data-login-first hidden>
+    <h2>Log in to post</h2>
+    <p>Every listing on VeriGhar is tied to a verified mobile number. Log in with a one-time code, then come straight back here.</p>
+    <a class="btn btn-primary" href="login.html?next=post.html">Log in with mobile number</a>
+  </section>
+
   <form class="card card-pad" novalidate data-post-form>
     <noscript><p class="form-alert error">Turn on JavaScript to post a property. You can still read every step below.</p></noscript>
     <p class="form-alert error" role="alert" data-post-alert hidden></p>
@@ -155,11 +161,12 @@
     <p class="small muted js-only-block" data-draft-note>Your answers are saved on this device as you type (documents excepted).</p>
   </form>
 
+  <p class="sample-note" data-preview-only>Preview build: the form checks everything but does not send data anywhere yet.</p>
   <section class="card card-pad" data-post-done hidden tabindex="-1" aria-labelledby="done-title">
     <h2 id="done-title">Submitted for verification</h2>
     <p>Your reference is <strong data-ref></strong>. In the live service we check your ID and papers within 24 hours and message you on your mobile.</p>
-    <p class="small muted">This website is a preview: nothing has been uploaded or sent yet.</p>
+    <p class="small muted" data-done-note>This website is a preview: nothing has been uploaded or sent yet.</p>
     <a class="btn btn-primary" href="index.html">Back to home</a>
   </section>
-  <p class="sample-note">Preview build: the form validates everything but does not send data anywhere yet.</p>
+
 </div>

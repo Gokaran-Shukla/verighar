@@ -7,11 +7,12 @@
 - Offline support, strict CSP, accessibility, automated page checks and unit tests, GitHub Pages deployment.
 
 ## Phase 1 — MVP launch (3–4 localities)
-- [ ] Backend API and database (accounts, listings, visit requests, reports).
-- [ ] Phone OTP login.
+- [x] Backend API and database (accounts, listings, visit requests, reports) — `supabase/`, see docs/BACKEND.md.
+- [x] Phone OTP login (needs an SMS provider + DLT registration).
 - [ ] DigiLocker e-KYC + selfie liveness through a licensed KYC partner.
-- [ ] Document upload to encrypted storage; admin verification queue.
+- [x] Document upload to private storage; staff verification desk with audit log.
 - [ ] In-app camera with GPS stamp (Android app or PWA camera capture).
+- [x] Visit requests with number reveal after acceptance.
 - [ ] In-app chat and masked calling partner.
 - [ ] Fill in company details, grievance officer and lawyer-reviewed policies.
 

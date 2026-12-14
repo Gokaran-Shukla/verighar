@@ -1,0 +1,45 @@
+<!-- meta {"title": "My account — VeriGhar", "description": "Your VeriGhar listings, visit requests and profile.", "nav": "", "script": "account", "noindex": true} -->
+<div class="container page-head">
+  <h1>My account</h1>
+  <p class="lead" data-account-phone>Your listings, visit requests and profile.</p>
+</div>
+<div class="container section-tight account-grid">
+  <p class="form-alert error" data-preview-note hidden>Accounts open when VeriGhar launches. This preview isn't connected to the server yet.</p>
+  <noscript><p class="form-alert error">Turn on JavaScript to see your account.</p></noscript>
+  <p class="form-alert error" role="alert" data-account-error hidden></p>
+
+  <section class="card card-pad" aria-labelledby="mylistings-title" data-signed-in hidden>
+    <div class="section-row">
+      <h2 id="mylistings-title">My listings</h2>
+      <a class="btn btn-primary" href="post.html">Post a property</a>
+    </div>
+    <div data-my-listings><p class="muted">Loading…</p></div>
+  </section>
+
+  <section class="card card-pad" aria-labelledby="incoming-title" data-signed-in hidden>
+    <h2 id="incoming-title">Visit requests for my properties</h2>
+    <div data-incoming><p class="muted">Loading…</p></div>
+  </section>
+
+  <section class="card card-pad" aria-labelledby="outgoing-title" data-signed-in hidden>
+    <h2 id="outgoing-title">My visit requests</h2>
+    <div data-outgoing><p class="muted">Loading…</p></div>
+  </section>
+
+  <section class="card card-pad" aria-labelledby="profile-title" data-signed-in hidden>
+    <h2 id="profile-title">Profile</h2>
+    <form novalidate data-profile-form>
+      <div class="field">
+        <label for="a-name">Full name (as on your ID)</label>
+        <input class="input" id="a-name" name="name" autocomplete="name" maxlength="60">
+        <p class="error-text" id="name-error"></p>
+      </div>
+      <p class="small" data-kyc-line></p>
+      <div class="action-row">
+        <button class="btn btn-secondary" type="submit">Save name</button>
+        <a class="btn btn-secondary" href="admin.html" data-staff-link hidden>Verification desk</a>
+        <button class="btn btn-danger" type="button" data-signout>Log out</button>
+      </div>
+    </form>
+  </section>
+</div>

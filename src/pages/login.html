@@ -1,0 +1,35 @@
+<!-- meta {"title": "Log in — VeriGhar", "description": "Log in to VeriGhar with your mobile number and a one-time code.", "nav": "", "script": "login", "noindex": true} -->
+<div class="container narrow page-head">
+  <h1>Log in or sign up</h1>
+  <p class="lead">Use your mobile number. We'll send a one-time code by SMS — no password needed.</p>
+</div>
+<div class="container narrow section-tight">
+  <div class="card card-pad auth-card">
+    <p class="form-alert error" data-preview-note hidden>Login opens when VeriGhar launches. This preview isn't connected to the server yet.</p>
+    <noscript><p class="form-alert error">Turn on JavaScript to log in.</p></noscript>
+
+    <form novalidate data-phone-form>
+      <div class="field">
+        <label for="l-mobile">Mobile number</label>
+        <input class="input" id="l-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="98765 43210" required>
+        <p class="error-text" id="mobile-error"></p>
+      </div>
+      <button class="btn btn-primary btn-block js-only" type="submit" data-send>Send code</button>
+    </form>
+
+    <form novalidate data-otp-form hidden>
+      <p data-otp-sent></p>
+      <div class="field">
+        <label for="l-code">6-digit code</label>
+        <input class="input otp-input" id="l-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
+        <p class="error-text" id="code-error"></p>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" data-verify>Verify and continue</button>
+      <div class="action-row auth-links">
+        <button class="link-btn" type="button" data-change>Change number</button>
+        <button class="link-btn" type="button" data-resend disabled>Resend code</button>
+      </div>
+    </form>
+    <p class="small muted">By continuing you agree to our <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.</p>
+  </div>
+</div>

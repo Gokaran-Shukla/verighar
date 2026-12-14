@@ -15,8 +15,11 @@ export function esc(value) {
 const HOUSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v10H3z"/><path d="M9 21v-6h6v6"/></svg>';
 const HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21l-8-8a5 5 0 017-7l1 1 1-1a5 5 0 017 7z"/></svg>';
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Sample listings have pre-built pages; live listings from the database open in listing.html. */
 export function listingUrl(l) {
-  return `home-${encodeURIComponent(l.id)}.html`;
+  return UUID_RE.test(String(l.id)) ? `listing.html?id=${l.id}` : `home-${encodeURIComponent(l.id)}.html`;
 }
 
 export function headline(l) {
@@ -94,7 +97,7 @@ export function listingDetailHTML(l) {
     ? `<h3>Amenities</h3><ul class="amenities">${l.amenities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : '';
   const crumbMode = l.mode === 'rent' ? 'Rent' : 'Buy';
   return `<div class="container has-mobile-cta">
-  <nav class="small page-head" aria-label="Breadcrumb"><a href="listings.html?mode=${l.mode}">${crumbMode}</a> › <a href="listings.html?mode=${l.mode}&amp;q=${encodeURIComponent(l.locality)}">${esc(l.locality)}</a> › <span aria-current="page">${esc(headline(l))}</span></nav>
+  <nav class="small page-head" aria-label="Breadcrumb"><a href="listings.html?mode=${esc(l.mode)}">${crumbMode}</a> › <a href="listings.html?mode=${esc(l.mode)}&amp;q=${encodeURIComponent(l.locality)}">${esc(l.locality)}</a> › <span aria-current="page">${esc(headline(l))}</span></nav>
   <div class="detail-layout">
     <div class="detail-main">
       <div class="gallery tint-${tint}" role="img" aria-label="Photo placeholder for ${esc(name)}">${HOUSE_SVG}${l.checks?.photos ? '<span class="thumb-geo geo-chip">Photos taken in app · GPS matched</span>' : ''}</div>

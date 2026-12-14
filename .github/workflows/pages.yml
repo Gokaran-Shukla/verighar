@@ -31,6 +31,10 @@ jobs:
           SITE_URL: ${{ vars.CUSTOM_DOMAIN && format('https://{0}/', vars.CUSTOM_DOMAIN) || format('{0}/', steps.pages.outputs.base_url) }}
           BASE_PATH: ${{ vars.CUSTOM_DOMAIN && '/' || format('{0}/', steps.pages.outputs.base_path) }}
           CNAME: ${{ vars.CUSTOM_DOMAIN }}
+          # Backend (optional). Set these repository variables when the Supabase project is ready.
+          # The anon key is public by design; never put the service key here.
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
         run: npm run ci
       - uses: actions/upload-pages-artifact@v3
         with:
