@@ -1,0 +1,23 @@
+{
+  "title": "VeriGhar — Har ghar verified",
+  "upload_type": "software",
+  "description": "Lucknow's verified-only property platform: rent, buy or sell with owners whose ID and property papers have been checked. This repository holds the website and installable mobile web app (a PWA: add it to the home screen on Android or iPhone and it opens like an app, even offline).",
+  "creators": [
+    {
+      "name": "Shukla, Gokaran",
+      "orcid": "0000-0001-9332-3332",
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Gokaran-Shukla/verighar",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://gokaran-shukla.github.io/verighar/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
