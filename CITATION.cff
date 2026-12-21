@@ -9,3 +9,6 @@ authors:
     orcid: "https://orcid.org/0000-0001-9332-3332"
 repository-code: "https://github.com/Gokaran-Shukla/verighar"
 url: "https://gokaran-shukla.github.io/verighar/"
+license:
+  - CC-BY-4.0
+  - MIT
